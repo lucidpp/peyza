@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peyza | Blinko - The Modern Note App</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS for the Bubbly Purple Aesthetic & Animations */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        /* Custom Colors based on request */
+        :root {
+            --primary-purple: #A78BFA; /* Tailwind purple-400 equivalent for consistency */
+            --dark-background: #0F172A; /* Slate-900 equivalent */
+            --card-background: #1E293B; /* Slate-800 equivalent */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-background);
+            color: #E2E8F0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Keyframe for the subtle background glow */
+        @keyframes subtle-glow {
+            0% { box-shadow: 0 0 10px rgba(167, 139, 250, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(167, 139, 250, 0.4); }
+            100% { box-shadow: 0 0 10px rgba(167, 139, 250, 0.2); }
+        }
+
+        /* Animation class for features cards on load */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        /* Active state for animation */
+        .fade-in-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific style for the main CTA button bubble effect */
+        .cta-button {
+            background-image: linear-gradient(45deg, #8B5CF6, #C084FC); /* Purple Gradient */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.6);
+            /* Subtle pulse effect on hover */
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+
+        /* Main app container to apply the glow */
+        #app-container {
+            animation: subtle-glow 5s infinite ease-in-out;
+        }
+
+        /* Ensure smooth scroll for potential future anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+    </style>
+</head>
+<body class="selection:bg-purple-600 selection:text-white">
+
+    <!-- Main Container with subtle glow animation -->
+    <div id="app-container" class="max-w-6xl w-full p-4 sm:p-8 lg:p-12 mx-auto">
+        <main class="text-center">
+
+            <!-- Hero Section -->
+            <section class="space-y-6 pt-16 pb-24 border-b border-purple-900/50">
+                <h1 id="hero-title" class="text-7xl sm:text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-400 opacity-0 transition-opacity duration-1000 ease-in">
+                    Peyza
+                </h1>
+                <p id="hero-subtitle" class="text-3xl font-light text-purple-300 opacity-0 transition-opacity duration-1000 delay-300">
+                    The Note App Nicknamed <span class="font-bold">Blinko.</span>
+                </p>
+                <p class="mt-4 text-lg max-w-2xl mx-auto text-gray-400">
+                    Capture knowledge the smart way. Peyza transforms your study routine with AI-powered Blinkos—short, optimized facts for faster, effortless learning.
+                </p>
+
+                <!-- Join Button -->
+                <div class="pt-8 opacity-0 transition-opacity duration-1000 delay-500" id="cta-wrapper">
+                    <h2 class="text-xl mb-4 font-semibold text-gray-200">
+                        Join the future of learning:
+                    </h2>
+                    <a href="https://App.Peyza.Org" target="_blank" class="cta-button inline-flex items-center justify-center px-12 py-4 text-xl font-bold text-white rounded-full shadow-lg shadow-purple-500/50 uppercase tracking-widest ring-4 ring-purple-600/50">
+                        Join Peyza
+                        <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Feature Grid Section -->
+            <section class="py-20">
+                <h2 class="text-4xl font-extrabold text-gray-50 mb-12">
+                    How Blinko Works for Your Brain
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <!-- Card 1: Notes & Blinkos -->
+                    <div class="feature-card bg-slate-800 p-8 rounded-3xl shadow-2xl transition duration-500 transform hover:scale-[1.03] hover:shadow-purple-500/30 fade-in-up" data-delay="100">
+                        <div class="text-5xl mb-4 text-purple-400">
+                            ✍️
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-purple-300">
+                            Create Smart Notes
+                        </h3>
+                        <p class="text-gray-400">
+                            Stop writing walls of text. Peyza helps you organize your complex materials and auto-generates key-phrase "Blinkos" that are optimized for recall and retention.
+                        </p>
+                    </div>
+
+                    <!-- Card 2: Study & Memorize -->
+                    <div class="feature-card bg-slate-800 p-8 rounded-3xl shadow-2xl transition duration-500 transform hover:scale-[1.03] hover:shadow-purple-500/30 fade-in-up" data-delay="300">
+                        <div class="text-5xl mb-4 text-purple-400">
+                            🧠
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-purple-300">
+                            Spaced Repetition Engine
+                        </h3>
+                        <p class="text-gray-400">
+                            Based on cognitive science, Blinko intelligently schedules when you need to review specific notes or Blinkos, ensuring long-term memory formation with minimal effort.
+                        </p>
+                    </div>
+
+                    <!-- Card 3: AI Assistant -->
+                    <div class="feature-card bg-slate-800 p-8 rounded-3xl shadow-2xl transition duration-500 transform hover:scale-[1.03] hover:shadow-purple-500/30 fade-in-up" data-delay="500">
+                        <div class="text-5xl mb-4 text-purple-400">
+                            🤖
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-3 text-purple-300">
+                            Your Personal Study AI
+                        </h3>
+                        <p class="text-gray-400">
+                            Use the integrated AI to summarize documents, generate challenging quizzes from your notes, and even rephrase tricky topics until you fully understand them.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-20 py-8 border-t border-purple-900/50 text-center text-gray-500">
+            <p>&copy; 2025 Peyza. All Rights Reserved. Learn Smarter, Not Harder.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Hero Text Fade-In
+            document.getElementById('hero-title').style.opacity = '1';
+            document.getElementById('hero-subtitle').style.opacity = '1';
+            document.getElementById('cta-wrapper').style.opacity = '1';
+
+            // 2. Staggered Feature Card Animation
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                const delay = parseInt(card.getAttribute('data-delay'));
+                setTimeout(() => {
+                    card.classList.add('active');
+                }, delay);
+            });
+        });
+    </script>
+
+</body>
+</html>
